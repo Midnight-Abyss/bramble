@@ -24,3 +24,5 @@ hunt_reports/
 workspace/
 data/
 recon_cache.db
+# Bramble runtime target inventory
+/targets.md
