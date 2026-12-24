@@ -37,3 +37,7 @@ Set `BUGCRUSHER_ROOT` to the project directory and `BUGCRUSHER_DATA_DIR` to a wr
 - The current scope guard is applied to primary hunt/recon entrypoints. Every bundled script and skill entrypoint still requires a separate boundary review.
 
 See [SECURITY.md](SECURITY.md) for the policy and [UPGRADE_ROADMAP.md](UPGRADE_ROADMAP.md) for prioritized engineering work.
+
+### Local target inventory
+
+The authorized-target inventory is intentionally local-only. Copy `targets.example.md` to `targets.md`, then populate it only with assets covered by written authorization. The root `targets.md` is ignored by Git and must never be committed. Active hunt entrypoints fail closed when the local inventory is absent or a target is not authorized.
