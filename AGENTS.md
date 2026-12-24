@@ -6,7 +6,7 @@
 ```
 WHEN: Every 4 hours
 DO:
-  1. Read targets.md → get in-scope targets
+  1. Read the local-only targets.md → get in-scope targets (create it from targets.example.md; never commit it)
   2. For each target:
      a. Assess auth level (none/basic/session/admin)
      b. If P1/P2 achievable → full attack chain
@@ -139,8 +139,8 @@ BugCrusher/
 ├── AGENTS.md            # This file - operational reference
 ├── hunt_engine.py       # Main autonomous hunt runner
 ├── worm_kill_switch.py  # Continuous worm detection
-├── targets.md           # Active bug bounty programs
-├── hunt_reports/        # Generated reports
+├── targets.md           # Local-only authorized target inventory (ignored by Git)
+├── data/hunt_reports/   # Generated reports (local runtime state; ignored by Git)
 ├── workspace/          # Tool output files
 ├── vector_db.sqlite     # Attack vector database
 ├── cve_weapons.db       # Weaponized CVE exploits
