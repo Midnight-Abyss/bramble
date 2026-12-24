@@ -42,3 +42,7 @@ See [SECURITY.md](SECURITY.md) for the policy and [UPGRADE_ROADMAP.md](UPGRADE_R
 ## Static execution-surface inventory
 
 Run `python scripts/audit_execution_entrypoints.py .` to inventory Python network and process imports/call sites, or add `--json` for machine-readable output. Treat every result as requiring review; this AST scan does not prove a call is guarded and cannot see dynamic imports, native extensions, shell scripts or all indirect call paths. CI must not use this tool to authorize or execute scans.
+
+### Local target inventory
+
+The authorized-target inventory is intentionally local-only. Copy `targets.example.md` to `targets.md`, then populate it only with assets covered by written authorization. The root `targets.md` is ignored by Git and must never be committed. Active hunt entrypoints fail closed when the local inventory is absent or a target is not authorized.
